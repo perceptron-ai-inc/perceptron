@@ -1,7 +1,7 @@
 """Audio & reasoning parity (DESIGN §13.4): audio inputs, ``enable_audio_in_video``, ``reasoning_effort`` and mixed-media
 order reach the wire the same way through every surface.
 
-Mocked HTTP, default model ``perceptron-mk1.5``. Only ``PERCEPTRON_API_KEY`` is set, so every surface (legacy and message
+Mocked HTTP, default model ``perceptron-mk1.6``. Only ``PERCEPTRON_API_KEY`` is set, so every surface (legacy and message
 API alike) uses provider ``perceptron`` without being told to (§14.1).
 """
 
@@ -384,7 +384,7 @@ def test_audio_reaches_the_wire_through_every_surface(http, tmp_path, surface, f
     assert outcome["text"] == "Hello"
     assert len(http.requests) == 1 and str(http.last.url) == CHAT_URL
     body = http.last_body
-    assert body["model"] == "perceptron-mk1.5"
+    assert body["model"] == "perceptron-mk1.6"
     assert _media_parts(body) == [expected]
     if expected["type"] == "input_audio":
         data = expected["input_audio"]["data"]

@@ -34,7 +34,7 @@ from perceptron.errors import CREDENTIALS_MISSING, UNSUPPORTED_PROVIDER_FEATURE,
 
 PERCEPTRON_CHAT = "https://api.perceptron.inc/v1/chat/completions"
 FAL_CHAT = "https://fal.run/perceptron/isaac-01/openai/v1/chat/completions"
-PERCEPTRON = (PERCEPTRON_CHAT, "Bearer sk-test", "perceptron-mk1.5")
+PERCEPTRON = (PERCEPTRON_CHAT, "Bearer sk-test", "perceptron-mk1.6")
 FAL = (FAL_CHAT, "Key fal-key", "isaac-0.1")
 USER = {"role": "user", "content": "Hi"}
 TASK = {"content": [{"type": "text", "role": "user", "content": "Hi"}]}
@@ -147,12 +147,12 @@ RESOURCE_SURFACES = {
     "multilook": (
         lambda: Client().chat.completions.multilook(context=[], prompts=["q"]),
         "/v1/chat/completions/multilook",
-        "perceptron-mk1.5",
+        "perceptron-mk1.6",
     ),
     "async-multilook": (
         lambda: asyncio.run(AsyncClient().chat.completions.multilook(context=[], prompts=["q"])),
         "/v1/chat/completions/multilook",
-        "perceptron-mk1.5",
+        "perceptron-mk1.6",
     ),
 }
 
@@ -341,7 +341,7 @@ def test_a_key_set_in_code_goes_to_the_perceptron_api_by_default(http, monkeypat
     assert request.url.host == "api.perceptron.inc"
     assert request.headers["authorization"] == "Bearer sk-test"
     if request.method == "POST":
-        assert json.loads(request.content)["model"] == "perceptron-mk1.5"
+        assert json.loads(request.content)["model"] == "perceptron-mk1.6"
 
 
 def test_a_key_set_in_code_goes_to_fal_only_when_fal_is_chosen(http, monkeypatch):
