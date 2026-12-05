@@ -13,7 +13,7 @@
   <a href="https://codecov.io/github/perceptron-ai-inc/perceptron"><img src="https://codecov.io/github/perceptron-ai-inc/perceptron/graph/badge.svg?token=HW6JASKQJR" alt="codecov"></a>
 </p>
 
-**Perceptron is the Python SDK for building with perceptive-language models, including our flagship Perceptron Mk1.5 and Perceptron Mk1.** Designed for physical AI applications—robotics, manufacturing, logistics, and security—it provides a unified interface for grounded perception: detection, localization, tracking, OCR, and visual, video, and audio Q&A with structured outputs ready for robotics, analytics, and edge deployment. Compose multimodal prompts with a typed DSL, or use the OpenAI-compatible message API with tool calling.
+**Perceptron is the Python SDK for building with perceptive-language models, including our flagship Perceptron Mk1.6, plus Perceptron Mk1.5 and Perceptron Mk1.** Designed for physical AI applications—robotics, manufacturing, logistics, and security—it provides a unified interface for grounded perception: detection, localization, tracking, OCR, and visual, video, and audio Q&A with structured outputs ready for robotics, analytics, and edge deployment. Compose multimodal prompts with a typed DSL, or use the OpenAI-compatible message API with tool calling.
 
 <p align="center">
   <a href="https://www.perceptron.inc/" target="_blank"><strong>Website</strong></a> ·
@@ -32,7 +32,7 @@ Get precise localization and grounded answers with conversational pointing—eve
 Show a few annotated examples (defects, safety conditions, custom categories) in your prompt and the model adapts—no YOLO-style fine-tuning or custom detector stacks required. Learn novel tasks from a handful of examples.
 
 **Flagship reasoning across image, video, and audio**
-Perceptron Mk1.5, our flagship, brings grounded perception to long-form video—Q&A, temporal clipping, object tracking, and multimodal in-context learning—plus audio understanding and tool calling. Built for cloud workloads where capability outweighs footprint.
+Perceptron Mk1.6, our flagship, brings grounded perception to long-form video—Q&A, temporal clipping, object tracking, and multimodal in-context learning—plus audio understanding and tool calling. Built for cloud workloads where capability outweighs footprint.
 
 **Prompt for anything, control the output type**
 Ask for whatever you need in natural language—"find safety violations", "locate damaged components", "identify obstacles"—and choose the output: bounding boxes, points, polygons, clips, tracks, or text.
@@ -47,7 +47,7 @@ Requires Python 3.10+.
 pip install "perceptron>=0.4.0"
 ```
 
-The features marked **Mk1.5** below (the `perceptron-mk1.5` model, the message API and tool calling, Files, Models, Multilook, `asset_idx`, tracks, `video_frames`, audio input, `reasoning_effort`) and the result fields `finish_reason`, `usage`, `tool_calls`, `tracks` and `request_id` require 0.4.0 or later.
+The features marked **Mk1.5** below (the `perceptron-mk1.5` model, the message API and tool calling, Files, Models, Multilook, `asset_idx`, tracks, `video_frames`, audio input, `reasoning_effort`) and the result fields `finish_reason`, `usage`, `tool_calls`, `tracks` and `request_id` require 0.4.0 or later. Perceptron Mk1.6 (`perceptron-mk1.6`, the default model) has the same capabilities as Mk1.5, so everything marked **Mk1.5** applies to it as well.
 
 Optional extras: `pip install "perceptron[torch]"` (tensor utilities, requires PyTorch) and `pip install "perceptron[dev]"` (ruff, pytest, pre-commit). `uv pip install ...` works the same way. The install also provides the `perceptron` command-line tool.
 
@@ -68,7 +68,7 @@ with config(max_tokens=512, timeout=300):
     ...  # temporary overrides inside the block
 ```
 
-**Providers.** `perceptron` is the Perceptron API (`https://api.perceptron.inc/v1`); its default model is `perceptron-mk1.5`. `fal` serves `isaac-0.1` only.
+**Providers.** `perceptron` is the Perceptron API (`https://api.perceptron.inc/v1`); its default model is `perceptron-mk1.6`. `fal` serves `isaac-0.1` only.
 
 > **Which provider is used.** One rule applies to every surface (the helpers, `perceive`, `Client.generate`/`stream`, the message API, Files, Models, Multilook, and the CLI): the provider you choose wins (`Client(provider=...)`, `configure(provider=...)`, `PERCEPTRON_PROVIDER`, a per-call `provider=`, or the CLI's `--provider`). Otherwise it is `fal` only when `FAL_KEY` is your only key (it is set, and neither `PERCEPTRON_API_KEY` nor a key set in code with `configure(api_key=...)` or `Client(api_key=...)` is), and the Perceptron API in every other case. So a key you set in code goes to the Perceptron API unless you choose `fal`.
 >
@@ -80,7 +80,7 @@ with config(max_tokens=512, timeout=300):
 | --- | --- | --- |
 | `provider` | `PERCEPTRON_PROVIDER` | `perceptron` or `fal` (see above) |
 | `api_key` | `PERCEPTRON_API_KEY` (provider `fal`: `FAL_KEY`) | a key set in code is used by whichever provider is selected, and selects the Perceptron API when you choose no provider |
-| `model` | `PERCEPTRON_MODEL` | default `perceptron-mk1.5` on `perceptron`; also `perceptron-mk1` |
+| `model` | `PERCEPTRON_MODEL` | default `perceptron-mk1.6` on `perceptron`; also `perceptron-mk1.5` and `perceptron-mk1` |
 | `base_url` | `PERCEPTRON_BASE_URL` | replaces the provider's URL on every surface; include `/v1` for provider `perceptron` |
 | `timeout` | | seconds per request, default 125 (Multilook waits at least 305) |
 | `retries` | | accepted, but the SDK does not retry requests |
@@ -215,7 +215,7 @@ from perceptron import Client, image
 
 client = Client()  # the Perceptron API (see Configuration)
 completion = client.chat.completions.create(
-    model="perceptron-mk1.5",
+    model="perceptron-mk1.6",
     messages=[{"role": "user", "content": [image("warehouse.jpg"), "Count the pallets."]}],
     reasoning_effort="low",
 )
@@ -247,7 +247,7 @@ def get_weather(city: str) -> dict:
 
 messages = [{"role": "user", "content": "Should I bring an umbrella in Paris today?"}]
 for _ in range(5):  # bound the number of tool rounds
-    completion = client.chat.completions.create(model="perceptron-mk1.5", messages=messages, tools=tools)
+    completion = client.chat.completions.create(model="perceptron-mk1.6", messages=messages, tools=tools)
     messages.append(completion.message)
     if completion.finish_reason != "tool_calls":
         break
@@ -266,7 +266,7 @@ from perceptron import Client
 
 client = Client()
 with client.chat.completions.create(
-    model="perceptron-mk1.5",
+    model="perceptron-mk1.6",
     messages=[{"role": "user", "content": "Write a haiku about forklifts."}],
     stream=True,
 ) as stream:
@@ -345,12 +345,12 @@ client.files.delete(uploaded.id)
 
 for model in client.models.list():
     print(model.id)
-info = client.models.retrieve("perceptron-mk1.5", extended=True)
+info = client.models.retrieve("perceptron-mk1.6", extended=True)
 print(info.supports("tool_calling"), info.max_output_tokens)
 
 # Multilook: several prompts against one shared context, prefilled once.
 response = client.chat.completions.multilook(
-    model="perceptron-mk1.5",
+    model="perceptron-mk1.6",
     context=[{"role": "user", "content": [image("warehouse.jpg")]}],
     prompts=["How many forklifts are there?", "Is anyone missing a hard hat?"],
 )
@@ -472,7 +472,7 @@ perceptron detect clip.mp4 --classes person --format json
 
 # Visual Q&A with grounding, streaming, a model, and a reasoning tier
 perceptron question scene.jpg "Where is the safety equipment?" --expects box --stream
-perceptron question scene.jpg "How many people are there?" --model perceptron-mk1.5 --reasoning-effort high
+perceptron question scene.jpg "How many people are there?" --model perceptron-mk1.6 --reasoning-effort high
 
 # Audio Q&A, and video Q&A that also hears the soundtrack
 perceptron question call.wav "Summarize the conversation."
@@ -542,7 +542,7 @@ Prompt nodes: `text`, `system`, `agent`, `image`, `video`, `audio`, `video_frame
 
 | Symptom | Likely cause | Resolution |
 | --- | --- | --- |
-| Requests go to `fal.run`, or `Model 'perceptron-mk1.5' is not supported for provider='fal'` | Provider `fal` is selected: you chose it, or `FAL_KEY` is your only key (no `PERCEPTRON_API_KEY` and no key set in code) | Export `PERCEPTRON_API_KEY`, or choose the Perceptron API with `configure(provider="perceptron")` or `export PERCEPTRON_PROVIDER=perceptron`. |
+| Requests go to `fal.run`, or `Model 'perceptron-mk1.6' is not supported for provider='fal'` | Provider `fal` is selected: you chose it, or `FAL_KEY` is your only key (no `PERCEPTRON_API_KEY` and no key set in code) | Export `PERCEPTRON_API_KEY`, or choose the Perceptron API with `configure(provider="perceptron")` or `export PERCEPTRON_PROVIDER=perceptron`. |
 | `AuthError` with code `credentials_missing` (`No API key for provider ...`) | No API key for the selected provider (`fal` never uses `PERCEPTRON_API_KEY`) | Export `PERCEPTRON_API_KEY` (Perceptron API) or `FAL_KEY` (fal), or call `configure(api_key=...)`. |
 | `BadRequestError` with code `unsupported_provider_feature` | Files, Models, Multilook, or an uploaded file's id on provider `fal` | `configure(provider="perceptron")` or `export PERCEPTRON_PROVIDER=perceptron`. |
 | `BadRequestError` with code `model_renamed` | `perceptron-mk1.5-preview` was renamed | Use `perceptron-mk1.5`. |
