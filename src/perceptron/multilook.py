@@ -8,7 +8,8 @@ so they anchor as if the prompt with the most media followed them: when that mak
 ``image=``/``asset=``.
 
 A failed prompt carries ``result.error`` while the others succeed; the request as a whole fails (an HTTP error, mapped
-like any other) only when every prompt fails. Available on ``perceptron-mk1`` and ``perceptron-mk1.5``.
+like any other) only when every prompt fails. Available on ``perceptron-mk1``, ``perceptron-mk1.5`` and
+``perceptron-mk1.6``.
 """
 
 from __future__ import annotations

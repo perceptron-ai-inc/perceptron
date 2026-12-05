@@ -11,7 +11,7 @@ class Settings:
     """SDK configuration with environment overlay.
 
     Providers: ``"perceptron"`` (the Perceptron API, ``https://api.perceptron.inc/v1``; default model
-    ``perceptron-mk1.5``) and ``"fal"`` (``isaac-0.1`` only). The registry is ``perceptron._providers._PROVIDER_CONFIG``.
+    ``perceptron-mk1.6``) and ``"fal"`` (``isaac-0.1`` only). The registry is ``perceptron._providers._PROVIDER_CONFIG``.
 
     One rule picks the provider for every surface (the helpers, ``perceive``, ``Client``, the message API, files,
     models, multilook and the CLI): the provider you chose (``Client(provider=...)``, ``configure``/``config``,
@@ -111,7 +111,7 @@ def configure(**kwargs: Any) -> None:
     """Configure global SDK defaults. A configured field wins over its environment variable.
 
     Example:
-        configure(api_key="sk_live_...", model="perceptron-mk1.5", timeout=180)
+        configure(api_key="sk_live_...", model="perceptron-mk1.6", timeout=180)
     """
     global _global_settings, _explicit_fields
     for k, v in kwargs.items():

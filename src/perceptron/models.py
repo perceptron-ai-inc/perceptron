@@ -3,11 +3,11 @@
 The SDK never calls it on its own: the endpoint allows 30 requests per minute per organization, so fetch what you need
 once and keep it. ``extended=True`` adds capabilities, modalities, limits and pricing (:class:`ModelInfo`)::
 
-    info = client.models.retrieve("perceptron-mk1.5", extended=True)
+    info = client.models.retrieve("perceptron-mk1.6", extended=True)
     info.supports("tool_calling"), info.max_output_tokens
 
 The capability, modality, output-format and sampling-parameter lists are open: unknown names are kept, not rejected.
-Multilook support is not listed; ``perceptron-mk1`` and ``perceptron-mk1.5`` have it.
+Multilook support is not listed; ``perceptron-mk1``, ``perceptron-mk1.5`` and ``perceptron-mk1.6`` have it.
 """
 
 from __future__ import annotations
