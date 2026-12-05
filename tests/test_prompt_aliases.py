@@ -1,4 +1,4 @@
-"""Prompt profiles for Mk1.5: the model alias, and `video_frames()` media using the video prompts."""
+"""Prompt profiles for Mk1.6 and Mk1.5: the model aliases, and `video_frames()` media using the video prompts."""
 
 from __future__ import annotations
 
@@ -23,9 +23,10 @@ def _texts(task: dict, role: str) -> list[str]:
     return [e["content"] for e in task["content"] if e.get("type") == "text" and e.get("role") == role]
 
 
-@pytest.mark.parametrize("model", ["perceptron-mk1.5", "Perceptron-Mk1.5"])
-def test_mk15_resolves_to_the_default_profile(model):
+@pytest.mark.parametrize("model", ["perceptron-mk1.6", "Perceptron-Mk1.6", "perceptron-mk1.5", "Perceptron-Mk1.5"])
+def test_mk16_and_mk15_resolve_to_the_default_profile(model):
     registry = prompt_registry()
+    assert registry._aliases["perceptron-mk1.6"] == registry._default_key
     assert registry._aliases["perceptron-mk1.5"] == registry._default_key
     assert resolve_prompt_profile(model) is resolve_prompt_profile(None)
 

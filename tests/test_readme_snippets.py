@@ -65,10 +65,10 @@ MEDIA_PART_TYPES = {
     "video_frames",
 }
 AUDIO_PART_TYPES = {"audio_url", "input_audio", "audio_file_id"}
-MODEL = {"id": "perceptron-mk1.5", "object": "model", "created": 1790035200, "owned_by": "perceptron"}
+MODEL = {"id": "perceptron-mk1.6", "object": "model", "created": 1790035200, "owned_by": "perceptron"}
 MODEL_INFO = {
     **MODEL,
-    "name": "Perceptron Mk1.5",
+    "name": "Perceptron Mk1.6",
     "capabilities": ["tool_calling", "regex", "response_format_json_schema"],
     "modalities": ["text", "image", "video", "audio"],
     "reasoning": {"supported": True, "always_enabled": False},
@@ -340,10 +340,10 @@ def test_fal_key_only_env_selects_fal_and_perceptron_api_key_wins(monkeypatch):
     ]
 
 
-def test_perceptron_provider_defaults_to_mk15(fake_api, monkeypatch):
+def test_perceptron_provider_defaults_to_mk16(fake_api, monkeypatch):
     from perceptron import image, question
 
     recorded: list[dict] = []
     install(monkeypatch, lambda request: recorded.append(json.loads(request.content)) or fake_api(request))
     question(image(PNG_BYTES), "What is shown?")
-    assert recorded[-1]["model"] == "perceptron-mk1.5"
+    assert recorded[-1]["model"] == "perceptron-mk1.6"

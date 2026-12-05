@@ -88,7 +88,7 @@ def test_api_key_only_env_hits_the_perceptron_api(http):
 
 def test_minimal_body_sends_only_what_was_set(http):
     _create()
-    assert http.last_body == {"model": "perceptron-mk1.5", "messages": [USER]}
+    assert http.last_body == {"model": "perceptron-mk1.6", "messages": [USER]}
 
 
 def test_explicit_fal_provider_is_honored(http, monkeypatch):
@@ -719,7 +719,7 @@ def test_async_create_sends_json_content(http):
     assert result.text == "Hello"
     assert result.request_id == "trace-1"
     assert str(http.last.url) == "https://api.perceptron.inc/v1/chat/completions"
-    assert http.last_body == {"model": "perceptron-mk1.5", "messages": [USER], "temperature": 0}
+    assert http.last_body == {"model": "perceptron-mk1.6", "messages": [USER], "temperature": 0}
 
 
 def test_async_create_validates_before_sending(http):
@@ -755,4 +755,4 @@ def test_async_http_errors_are_mapped_with_retry_after_and_request_id(monkeypatc
     assert excinfo.value.retry_after == 7.0
     assert excinfo.value.request_id == "t-async"
     assert excinfo.value.status_code == 429
-    assert http.last_body == {"model": "perceptron-mk1.5", "messages": [USER]}
+    assert http.last_body == {"model": "perceptron-mk1.6", "messages": [USER]}

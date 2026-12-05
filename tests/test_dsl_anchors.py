@@ -364,7 +364,7 @@ def test_a_key_set_in_code_without_a_provider_uses_the_perceptron_api(monkeypatc
 
     assert str(http.last.url) == "https://api.perceptron.inc/v1/chat/completions"
     assert http.last.headers["authorization"] == "Bearer k"
-    assert http.last_body["model"] == "perceptron-mk1.5"
+    assert http.last_body["model"] == "perceptron-mk1.6"
 
 
 def test_no_key_raises_credentials_missing_before_any_request(monkeypatch):

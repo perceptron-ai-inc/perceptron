@@ -180,7 +180,7 @@ PROMPT_REGISTRY.register(
     _ISAAC_PROFILE.key,
     _ISAAC_PROFILE,
     is_default=True,
-    aliases=("default", "isaac", "perceptron", "isaac-0.1", "perceptron-mk1", "perceptron-mk1.5"),
+    aliases=("default", "isaac", "perceptron", "isaac-0.1", "perceptron-mk1", "perceptron-mk1.5", "perceptron-mk1.6"),
     prefixes=("isaac-",),
 )
 

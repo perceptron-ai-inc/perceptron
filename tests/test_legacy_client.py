@@ -95,7 +95,7 @@ def test_generate_sends_tool_parameters_and_extra_body(monkeypatch):
 
     body = http.last_body
     assert str(http.last.url) == "https://api.perceptron.inc/v1/chat/completions"
-    assert body["model"] == "perceptron-mk1.5"
+    assert body["model"] == "perceptron-mk1.6"
     assert body["tools"] == [WEATHER]
     assert list(body["tools"][0]["function"]["parameters"]["properties"]) == ["city"]
     assert body["tool_choice"] == "auto"
@@ -114,12 +114,12 @@ def test_generate_sends_only_what_was_set(monkeypatch):
     assert set(http.last_body) == {"model", "messages"}
 
 
-def test_default_model_on_provider_perceptron_is_mk15(monkeypatch):
+def test_default_model_on_provider_perceptron_is_mk16(monkeypatch):
     http = _json(monkeypatch)
 
     Client().generate(TASK, provider="perceptron")
 
-    assert http.last_body["model"] == "perceptron-mk1.5"
+    assert http.last_body["model"] == "perceptron-mk1.6"
 
 
 def test_reasoning_true_and_reasoning_effort_send_both_the_hint_and_the_field(monkeypatch):

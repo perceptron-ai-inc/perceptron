@@ -148,7 +148,7 @@ def test_request_body(http):
     assert http.last.headers["authorization"] == "Bearer sk-test"
     body = http.last_body
     assert body == {
-        "model": "perceptron-mk1.5",
+        "model": "perceptron-mk1.6",
         "context": CONTEXT,
         "prompts": prompts,
         "n": 3,
@@ -164,7 +164,7 @@ def test_request_body(http):
 
 def test_only_what_was_set_is_sent(http):
     _multilook(context=[])
-    assert http.last_body == {"model": "perceptron-mk1.5", "context": [], "prompts": ["Did a person enter the frame?"]}
+    assert http.last_body == {"model": "perceptron-mk1.6", "context": [], "prompts": ["Did a person enter the frame?"]}
 
     _multilook(model="perceptron-mk1", top_p=0.9, top_k=20, frequency_penalty=0.0, presence_penalty=1.5, n=1)
     body = http.last_body

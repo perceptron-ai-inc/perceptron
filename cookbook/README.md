@@ -43,4 +43,4 @@ Image and video recipes for the flagship `perceptron-mk1` model, using the v0.3.
 
 | Notebook | Description | Colab |
 | --- | --- | --- |
-| [`isaac_frame_by_frame`](recipes/tutorials/isaac_frame_by_frame/isaac_frame_by_frame.ipynb) | Extract frames from a video, run Perceptron Mk1.5 detection on each frame, and stitch an annotated video. | [Launch](https://colab.research.google.com/github/perceptron-ai-inc/perceptron/blob/main/cookbook/recipes/tutorials/isaac_frame_by_frame/isaac_frame_by_frame.ipynb) |
+| [`isaac_frame_by_frame`](recipes/tutorials/isaac_frame_by_frame/isaac_frame_by_frame.ipynb) | Extract frames from a video, run Perceptron Mk1.6 detection on each frame, and stitch an annotated video. | [Launch](https://colab.research.google.com/github/perceptron-ai-inc/perceptron/blob/main/cookbook/recipes/tutorials/isaac_frame_by_frame/isaac_frame_by_frame.ipynb) |

@@ -165,7 +165,7 @@ def test_perceive_sends_tool_parameters(monkeypatch):
     body = http.last_body
     assert body["tools"] == [WEATHER] and body["tool_choice"] == "auto" and body["parallel_tool_calls"] is False
     assert body["custom_field"] is True
-    assert body["model"] == "perceptron-mk1.5"
+    assert body["model"] == "perceptron-mk1.6"
     assert "allow_multiple" not in body and "max_outputs" not in body
 
 
@@ -175,7 +175,7 @@ def test_perceive_default_model_on_configured_perceptron(monkeypatch):
     with cfg(provider="perceptron"):
         perceive(text("Hi"))
 
-    assert http.last_body["model"] == "perceptron-mk1.5"
+    assert http.last_body["model"] == "perceptron-mk1.6"
 
 
 def test_perceive_reasoning_true_and_effort_send_both(monkeypatch):

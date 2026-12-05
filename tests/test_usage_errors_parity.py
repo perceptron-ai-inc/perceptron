@@ -1,6 +1,6 @@
 """Usage, completion status and structured errors on every surface (DESIGN §13.1-§13.3, §12.5).
 
-Mocked HTTP, provider ``perceptron``, default model ``perceptron-mk1.5``, an audio prompt. Legacy surfaces return result
+Mocked HTTP, provider ``perceptron``, default model ``perceptron-mk1.6``, an audio prompt. Legacy surfaces return result
 dicts / ``PerceiveResult`` / event streams; the message API returns ``ChatCompletion`` objects and raises.
 """
 

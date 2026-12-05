@@ -29,18 +29,19 @@ def test_old_private_names_still_import_from_client():
     assert client_mod._normalize_reasoning_effort(" High ") == "high"
 
 
-def test_perceptron_registry_defaults_to_mk15_and_lists_released_models():
+def test_perceptron_registry_defaults_to_mk16_and_lists_released_models():
     perceptron = _providers._PROVIDER_CONFIG["perceptron"]
-    assert perceptron["default_model"] == "perceptron-mk1.5"
+    assert perceptron["default_model"] == "perceptron-mk1.6"
     assert perceptron["supported_models"] == [
         "perceptron-mk1",
         "perceptron-mk1.5",
+        "perceptron-mk1.6",
     ]
     assert set(perceptron["models"]) == set(perceptron["supported_models"])
     assert _providers._PROVIDER_CONFIG["fal"]["default_model"] == "isaac-0.1"
 
 
-@pytest.mark.parametrize("model", ["perceptron-mk1.5", "perceptron-mk1"])
+@pytest.mark.parametrize("model", ["perceptron-mk1.6", "perceptron-mk1.5", "perceptron-mk1"])
 def test_perceptron_accepts_released_models(model):
     assert _providers._select_model(_cfg("perceptron"), model) == model
 
@@ -50,7 +51,7 @@ def test_perceptron_passes_unknown_ids_through():
 
 
 def test_default_model_when_none_requested():
-    assert _providers._select_model(_cfg("perceptron"), None) == "perceptron-mk1.5"
+    assert _providers._select_model(_cfg("perceptron"), None) == "perceptron-mk1.6"
     assert _providers._select_model(_cfg("fal"), None) == "isaac-0.1"
 
 
@@ -139,7 +140,7 @@ def test_configured_provider_wins_over_the_rule(monkeypatch):
         assert settings().provider == "fal"  # configure() wins over PERCEPTRON_PROVIDER
 
 
-def test_legacy_perceptron_default_model_is_mk15(monkeypatch):
+def test_legacy_perceptron_default_model_is_mk16(monkeypatch):
     http = install(monkeypatch, lambda request: json_response({"choices": [{"message": {"content": "ok"}}]}))
     monkeypatch.setenv("PERCEPTRON_API_KEY", "sk-test")
 
@@ -147,7 +148,7 @@ def test_legacy_perceptron_default_model_is_mk15(monkeypatch):
         assert perceive(text("Hi")).text == "ok"
 
     assert [str(request.url) for request in http.requests] == ["https://api.perceptron.inc/v1/chat/completions"]
-    assert http.last_body["model"] == "perceptron-mk1.5"
+    assert http.last_body["model"] == "perceptron-mk1.6"
 
 
 # ---------------------------------------------------------------------------
@@ -228,4 +229,4 @@ def test_surface_model_prefers_argument_then_settings_then_default():
         settings_obj = settings()
         assert _providers.surface_model(perceptron, None, settings_obj) == "perceptron-mk1"
         assert _providers.surface_model(perceptron, "perceptron-mk1.5", settings_obj) == "perceptron-mk1.5"
-    assert _providers.surface_model(perceptron, None, settings()) == "perceptron-mk1.5"
+    assert _providers.surface_model(perceptron, None, settings()) == "perceptron-mk1.6"

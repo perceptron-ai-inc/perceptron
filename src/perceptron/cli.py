@@ -71,7 +71,7 @@ class ReasoningEffort(str, Enum):
 
 # Options shared by the model commands (factories, so every command gets its own OptionInfo).
 def _model_option():
-    return typer.Option(None, "--model", help="Model id, e.g. perceptron-mk1.5 (default: the provider's default).")
+    return typer.Option(None, "--model", help="Model id, e.g. perceptron-mk1.6 (default: the provider's default).")
 
 
 def _provider_option():
@@ -877,7 +877,7 @@ def config(
     provider: str | None = typer.Option(None, help="Provider to export: perceptron (the Perceptron API) or fal."),
     api_key: str | None = typer.Option(None, help="API key to export (as FAL_KEY with --provider fal)."),
     base_url: str | None = typer.Option(None, help="Optional custom base URL (include /v1 for provider perceptron)."),
-    model: str | None = typer.Option(None, help="Default model to export, e.g. perceptron-mk1.5."),
+    model: str | None = typer.Option(None, help="Default model to export, e.g. perceptron-mk1.6."),
 ):
     """Print shell `export` lines for your settings (nothing is saved)."""
 

@@ -55,17 +55,19 @@ _PROVIDER_CONFIG = {
         "auth_header": "Authorization",
         "auth_prefix": "Bearer ",
         "env_keys": ["PERCEPTRON_API_KEY"],
-        "default_model": "perceptron-mk1.5",
+        "default_model": "perceptron-mk1.6",
         # The ids the SDK knows capabilities for. The gateway is authoritative (some ids are feature-gated), so other
         # ids pass through and get permissive capability defaults.
         "supported_models": [
             "perceptron-mk1",
             "perceptron-mk1.5",
+            "perceptron-mk1.6",
         ],
         "accepts_unknown_models": True,
         "models": {
             "perceptron-mk1": {"reasoning": True, "skip_structured_hints": False},
             "perceptron-mk1.5": {"reasoning": True, "skip_structured_hints": False},
+            "perceptron-mk1.6": {"reasoning": True, "skip_structured_hints": False},
         },
         "stream": True,
     },

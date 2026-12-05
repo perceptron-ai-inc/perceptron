@@ -1189,7 +1189,7 @@ def test_ocr_rejects_a_video_data_url_with_its_code(api):
     assert api.http.requests == []
 
 
-PERCEPTRON_API = ("https://api.perceptron.inc/v1/chat/completions", "Bearer sk-test", "perceptron-mk1.5")
+PERCEPTRON_API = ("https://api.perceptron.inc/v1/chat/completions", "Bearer sk-test", "perceptron-mk1.6")
 FAL = ("https://fal.run/perceptron/isaac-01/openai/v1/chat/completions", "Key fal-key", "isaac-0.1")
 BOTH_KEYS = {"PERCEPTRON_API_KEY": "sk-test", "FAL_KEY": "fal-key"}
 
